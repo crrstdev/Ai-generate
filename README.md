@@ -88,7 +88,7 @@ Aplikasi ini tidak bergantung pada OpenAI API, Gemini berbayar, Runway, Kling, a
 ## Build APK & GitHub Actions CI/CD
 
 ### 1. Build Lokal via Terminal / Android Studio
-Prasyarat: **JDK 17+** dan Android SDK (Compile SDK 37, Min SDK 24).
+Prasyarat: **JDK 21+** dan Android SDK (Compile SDK 37, Min SDK 24).
 
 ```bash
 # Jalankan unit test
