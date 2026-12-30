@@ -1,0 +1,6 @@
+{
+  "name": "Infoku AI Studio",
+  "description": "Studio produksi video AI otomatis untuk TikTok, YouTube Shorts, dan Reels dengan Hybrid AI gratis, TTS, storyboard, dan export MP4 Media3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
