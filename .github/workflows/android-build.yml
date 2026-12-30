@@ -35,6 +35,22 @@ jobs:
       - name: Run Unit Tests
         run: ./gradlew :app:testDebugUnitTest --no-daemon
 
+      - name: Prepare Debug Keystore
+        run: |
+          if [ ! -f "${{ github.workspace }}/debug.keystore" ]; then
+            if [ -f "${{ github.workspace }}/debug.keystore.base64" ]; then
+              base64 -d "${{ github.workspace }}/debug.keystore.base64" > "${{ github.workspace }}/debug.keystore"
+            else
+              keytool -genkeypair -v \
+                -keystore "${{ github.workspace }}/debug.keystore" \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -alias androiddebugkey \
+                -storepass android \
+                -keypass android \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
 
